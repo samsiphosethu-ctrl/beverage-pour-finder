@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Starting Pour — Mood</title>
+<style>
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: transparent;
+  overflow: hidden;
+}
+ 
+* {
+  box-sizing: border-box;
+}
+ 
+.widget {
+  background: #1B3A2F;
+  border-radius: 16px;
+  padding: 28px 24px 26px;
+  color: #ffffff;
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 300px;
+}
+ 
+.q-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+ 
+.q-sub {
+  font-size: 14px;
+  opacity: 0.72;
+  margin: 0 0 22px;
+  font-weight: 400;
+}
+ 
+.cards {
+  display: flex;
+  gap: 10px;
+}
+ 
+.card {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 12px;
+  padding: 20px 14px 16px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.14s ease;
+}
+ 
+.card:hover {
+  transform: translateY(-3px);
+}
+ 
+.card:active {
+  transform: scale(0.97);
+}
+ 
+.card-pink { background: #F2DDD5; }
+.card-lav  { background: #E0D9F5; }
+.card-sage { background: #D5E8D4; }
+ 
+.card-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: rgba(27, 58, 47, 0.22);
+  display: block;
+  margin-bottom: 9px;
+  letter-spacing: -0.03em;
+}
+ 
+.card-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1B3A2F;
+  display: block;
+}
+ 
+.card-desc {
+  font-size: 11px;
+  color: #3a5a4a;
+  display: block;
+  margin-top: 3px;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+ 
+.result-view {
+  display: none;
+}
+ 
+.result-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.55;
+  margin: 0 0 7px;
+}
+ 
+.result-oz {
+  font-size: 50px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 0 0 3px;
+  line-height: 1.05;
+  color: #ffffff;
+}
+ 
+.result-mg {
+  font-size: 16px;
+  opacity: 0.65;
+  margin: 0 0 16px;
+}
+ 
+.result-tip {
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin: 0 0 20px;
+  line-height: 1.65;
+  opacity: 0.9;
+}
+ 
+.result-cta {
+  display: inline-block;
+  background: #ffffff;
+  color: #1B3A2F;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 100px;
+  transition: opacity 0.15s ease;
+}
+ 
+.result-cta:hover {
+  opacity: 0.88;
+}
+ 
+.try-again {
+  display: inline-block;
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  padding: 9px 18px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+ 
+.try-again:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+ 
+@media (max-width: 420px) {
+  body { padding: 12px; }
+  .cards { flex-direction: column; }
+  .card {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 14px;
+  }
+  .card-num {
+    font-size: 18px;
+    margin-bottom: 0;
+    min-width: 28px;
+  }
+  .result-oz { font-size: 42px; }
+}
+</style>
+</head>
+<body>
+ 
+<div class="widget" id="widget">
+ 
+  <div id="question-view">
+    <p class="q-title">Find your starting pour</p>
+    <p class="q-sub">How familiar are you with THC?</p>
+    <div class="cards">
+      <button class="card card-pink" onclick="showResult('new')">
+        <span class="card-num">01</span>
+        <span class="card-name">Just curious</span>
+        <span class="card-desc">New to THC beverages</span>
+      </button>
+      <button class="card card-lav" onclick="showResult('occ')">
+        <span class="card-num">02</span>
+        <span class="card-name">Occasional</span>
+        <span class="card-desc">Enjoy it now and then</span>
+      </button>
+      <button class="card card-sage" onclick="showResult('reg')">
+        <span class="card-num">03</span>
+        <span class="card-name">Regular</span>
+        <span class="card-desc">Well-established tolerance</span>
+      </button>
+    </div>
+  </div>
+ 
+  <div class="result-view" id="result-view">
+    <p class="result-label">Your starting pour</p>
+    <p class="result-oz" id="result-oz"></p>
+    <p class="result-mg" id="result-mg"></p>
+    <p class="result-tip" id="result-tip"></p>
+    <a href="https://mood.com/shop/product-category/beverages" class="result-cta" target="_blank" rel="noopener">Explore Mood beverages &rarr;</a><br>
+    <button class="try-again" onclick="resetWidget()">&#8592; Try again</button>
+  </div>
+ 
+</div>
+ 
+<script>
+var results = {
+  new: {
+    oz: '1 oz',
+    mg: '~4mg THC',
+    tip: 'Wait 20 to 30 minutes before deciding to pour more. Effects from a nano-emulsified drink arrive much faster than a traditional edible.'
+  },
+  occ: {
+    oz: '2 oz',
+    mg: '~8mg THC',
+    tip: 'Give it 20 to 30 minutes before pouring more. Drinks absorb more directly than gummies, so the same milligrams can feel noticeably stronger.'
+  },
+  reg: {
+    oz: '3\u20134 oz',
+    mg: '~13\u201317mg THC',
+    tip: 'Even with established tolerance, drinks hit differently than edibles. Starting here leaves room to work up gradually across sessions.'
+  }
+};
+ 
+function showResult(key) {
+  var d = results[key];
+  document.getElementById('result-oz').textContent = d.oz;
+  document.getElementById('result-mg').textContent = d.mg;
+  document.getElementById('result-tip').textContent = d.tip;
+ 
+  document.getElementById('question-view').style.display = 'none';
+ 
+  var rv = document.getElementById('result-view');
+  rv.style.display = 'block';
+  rv.style.opacity = '0';
+  rv.style.transform = 'translateY(10px)';
+  rv.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+ 
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      rv.style.opacity = '1';
+      rv.style.transform = 'translateY(0)';
+    });
+  });
+}
+ 
+function resetWidget() {
+  var rv = document.getElementById('result-view');
+  rv.style.opacity = '0';
+  rv.style.transform = 'translateY(10px)';
+  setTimeout(function () {
+    rv.style.display = 'none';
+    rv.style.transition = '';
+    rv.style.opacity = '';
+    rv.style.transform = '';
+    document.getElementById('question-view').style.display = 'block';
+  }, 280);
+}
+</script>
+ 
+</body>
+</html>
